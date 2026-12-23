@@ -36,7 +36,7 @@ nice -n 19 rclone copy $backupdir/daily/ GDrive:/Latest
 if [[ ( $dow == "Sun" ) ]]; then
 
 rm $backupdir/weekly/*.tar.gz
-nice -n 19 tar zcvf $backupdir/weekly/$hostname_backup_$(date +'%Y-%m-%d_%H%M').tar.gz $backupdir/daily
+nice -n 19 tar zcvf $backupdir/weekly/${hostname}_backup_$(date +'%Y-%m-%d_%H%M').tar.gz $backupdir/daily
 nice -n 19 rclone copy $backupdir/weekly/ GDrive:/Weekly
 
 # MySQL/MariaDB Optimizations
